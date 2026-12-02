@@ -33,6 +33,4 @@ Technologies and Tools:
 - Switch port security
 - DNS and HTTP services
 
----
 
-*Project documentation and configuration evidence will be added as development progresses.*
