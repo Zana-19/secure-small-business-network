@@ -1,36 +1,53 @@
 # Secure Small Business Network Infrastructure
-
-A practical network engineering and cybersecurity project designed and implemented using Cisco Packet Tracer.
-
-Project Overview:
-
-This project involves designing, configuring and securing a small business network that supports four departments: Administration, Finance, Human Resources and IT.
-
-The network uses VLAN segmentation, inter-VLAN routing, access control lists and secure device management to improve network organisation and restrict unauthorised access.
-
-It also includes an internal DNS server, an internal web server and a separate wireless guest network.
-
-Project Objectives:
-
-- Design a functional small business network topology.
-- Implement VLAN segmentation across departments.
-- Configure inter-VLAN routing using router-on-a-stick.
-- Implement access control lists to isolate guest traffic.
-- Configure SSH for secure remote network administration.
-- Apply switch port security using sticky MAC addresses.
-- Disable unused switch ports.
-- Configure internal DNS and HTTP services.
-- Test connectivity and verify security configurations.
-
-Technologies and Tools:
-
-- Cisco Packet Tracer
-- Cisco IOS
-- VLANs and 802.1Q trunking
-- IPv4 addressing and subnetting
-- Extended Access Control Lists (ACLs)
-- SSH version 2
+A secure, segmented network for a small business, designed and implemented in Cisco Packet Tracer.
+The project builds a structured network that supports several departments while keeping access controlled and traffic between segments efficient.
+## Topology
+![Network topology](topology.png)
+The network has one router, two switches, four departments (Administration, Finance, Human Resources, IT) and a separate wireless guest network with its own access point.
+## What I built
+- Six VLANs for departmental separation
+- 802.1Q trunking between the switches and the router
+- Inter-VLAN routing using router-on-a-stick
+- Access Control Lists (ACLs), including isolation of the guest network
+- SSH for secure remote administration
 - Switch port security
-- DNS and HTTP services
+- Internal DNS and HTTP services
+- Connectivity testing between segments
+## VLAN plan
+| VLAN ID | Name | Used for | Subnet |
+|---|---|---|---|
+| [10] | Administration | 192.168.10.0/27 |
+| [20] | Finance | 192.168.10.32/27 |
+| [30] | HR | 192.168.10.64/27 |
+| [40] | IT | 192.168.10.96/27 |
+| [50] | Servers | 192.168.10.128/27 |
+| [60] | Guests | 192.168.10.160/27 |
+## Addressing
+[IP scheme, e.g. 192.168.10.0/24 per VLAN, with the router sub-interface as the gateway.]
+| Device | Interface | IP address | Subnet mask |
+|---|---|---|---|
+| [Router] | [G0/0.10] | [x.x.x.x] | [255.255.255.0] |
+| [DNS / web server] | [NIC] | [x.x.x.x] | [255.255.255.0] |
+## Security measures
+- **Segmentation:** departments are separated into VLANs.
+- **ACLs:** [what is allowed and blocked, e.g. guest cannot reach internal VLANs].
+- **SSH:** [version and where it is enabled]. [Telnet disabled if true.]
+- **Port security:** [e.g. sticky MAC, maximum devices, violation mode].
+- **Unused ports:** [shut down, if you did this].
+## Testing
+| Test | Expected | Result |
+|---|---|---|
+| [PC in Admin pings PC in Finance] | [allowed / blocked] | [pass] |
+| [Guest PC pings internal PC] | [blocked] | [pass] |
+| [SSH to the router from IT] | [works] | [pass] |
+| [Open the internal web page by name] | [works] | [pass] |
+## How to open the project
+1. Install Cisco Packet Tracer.
+2. Download SmallBusinessNetwork.pkt from this repository.
+3. Open it in Packet Tracer and run the tests above.
+## Tools and concepts
+Cisco Packet Tracer, VLAN configuration and segmentation, IPv4 addressing and subnetting, inter-VLAN routing, router-on-a-stick, ACLs, SSH, switch port security, network troubleshooting and testing.
+## What I learned
 
-
+## Author
+Makhosazana Mthembu, BSc IT (Security and Network Engineering), Eduvos. [Portfolio link] | [LinkedIn link]
