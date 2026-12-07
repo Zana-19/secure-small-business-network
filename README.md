@@ -48,6 +48,8 @@ The network has one router, two switches, four departments (Administration, Fina
 ## Tools and concepts
 Cisco Packet Tracer, VLAN configuration and segmentation, IPv4 addressing and subnetting, inter-VLAN routing, router-on-a-stick, ACLs, SSH, switch port security, network troubleshooting and testing.
 ## What I learned
-
+This project helped me develop a practical understanding of network engineering and network security. I learned how to design and configure a small-business network, implement VLANs for departmental segmentation, configure inter-VLAN routing and apply security controls such as ACLs, SSH and port security.
+I also developed my troubleshooting skills by testing network connectivity, identifying configuration issues and verifying that security restrictions worked as intended.
+Most importantly, I learned how different networking technologies work together to create a functional and secure network infrastructure. It allowed me to apply theoretical knowledge from my degree to a practical networking scenario.
 ## Author
 Makhosazana Mthembu, BSc IT (Security and Network Engineering), Eduvos. [Portfolio link] | [LinkedIn link]
